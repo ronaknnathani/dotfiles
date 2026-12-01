@@ -75,6 +75,7 @@ in `<repo>/AGENTS.md` and take precedence within that repo.
 - Trust input that an upstream layer (webhook/admission/validation) already guaranteed; don't re-defend it deep in the stack.
 - Avoid `any`/`interface{}` for structured data — define a named type that captures the shape (e.g. a struct of the pair you actually pass).
 - The check: "would a senior engineer say this is overcomplicated?" If yes, simplify.
+- Every hard guarantee and system invariant comes with a cost. If satisfying one introduces significant complexity, explain trade-offs and propose simpler alternatives. Consider both the likelihood and impact of a failure. Be explicit about limitations that come with a more pragmatic approach. Keep the system simple to reason about and avoid making common operations slower or more complicated to handle extreme edge cases.
 
 ## Reuse & DRY
 
