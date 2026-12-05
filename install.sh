@@ -165,6 +165,14 @@ else
   curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 fi
 
+# Antigravity CLI (agy) — use the official installer on both macOS and Linux
+if command -v agy &>/dev/null; then
+  echo "Antigravity CLI already installed"
+else
+  echo "Installing Antigravity CLI..."
+  curl -fsSL https://antigravity.google/cli/install.sh | bash
+fi
+
 # Linux-only extras
 if [[ "$OS" == "Linux" ]]; then
   if ! command -v ghostty &>/dev/null; then
